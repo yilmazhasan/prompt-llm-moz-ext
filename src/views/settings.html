@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+    <h1>Settings</h1>
+
+    <h2>Target Language</h2>
+
+
+    <label>
+        System Prompt
+        <input id="systemPrompt" type="text" placeholder="Enter system prompt..." />
+    </label>
+
+    <label>
+        Target Language
+    </label>
+
+    <select id="targetLanguage">
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+    </select>
+
+    <br><br>
+
+    <input type="checkbox" id="useDefaultLlmProvider" />
+    <label for="useDefaultLlmProvider">Use Default LLM Provider</label>
+
+    <label>
+        LLM Provider
+    </label>
+
+    <select id="llmProvider">
+        <option value="mistralai">MistralAI</option>
+        <option value="openai">OpenAI</option>
+        <option value="claude">Claude</option>
+    </select>
+
+    <br><br>
+
+    <label>
+        API Key
+        <input id="apikey" type="password" placeholder="Enter API key..." />
+    </label>
+
+    <br><br>
+
+    <button id="save-settings">Save settings</button>
+    <button id="close-settings">Close settings</button>
+
+    <script src="../scripts/settings.js"></script>
+
+</body>
+
+</html>

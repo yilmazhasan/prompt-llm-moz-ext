@@ -1,0 +1,56 @@
+// settings dict
+const settings = {
+  systemPrompt: "",
+  useDefaultLlmProvider: true,
+  llmProvider: "",
+  apikey: "",
+  targetLanguage: ""
+};
+
+// Load settings from local storage
+browser.storage.local.get(Object.keys(settings)).then((result) => {
+    console.log("Loaded settings:", result);
+  Object.assign(settings, result);
+
+  for(const key in settings) {
+    const input = document.getElementById(key);
+    if(input) {
+      if(input.type === "checkbox") {
+        input.checked = settings[key];
+      } else {
+        input.value = settings[key];
+      }
+    }
+  }
+
+});
+
+// Save settings to local storage
+function saveSettings() {
+    console.log("Saving settings:", settings);
+  browser.storage.local.set(settings);
+}
+
+// Event listeners for settings buttons
+document.getElementById("close-settings").addEventListener("click", () => {
+  window.close();
+});
+
+document.getElementById("save-settings").addEventListener("click", (e) => {
+
+    for(const key in settings) {
+        const input = document.getElementById(key);
+        if(input) {
+            if(input.type === "checkbox") {
+                settings[key] = input.checked;
+            } else {
+                settings[key] = input.value;
+            }
+        }
+    }
+
+  // Save settings to local storage
+  saveSettings();
+
+  window.close();
+});
