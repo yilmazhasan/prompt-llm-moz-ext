@@ -5,11 +5,11 @@ browser.contextMenus.create({
 });
 
 browser.contextMenus.onClicked.addListener((info) => {
-    console.log("Selected:", info.selectionText);
-    
-    if (info.menuItemId === "show-selected-text") {
+    // Set selectionText on context menu clicked
+
+    if (info.menuItemId === "prompt-llm") {
         browser.storage.local.set({
-            selectedText: info.selectionText
+            selectionText: info.selectionText
         });
 
         browser.browserAction.openPopup();
@@ -17,7 +17,14 @@ browser.contextMenus.onClicked.addListener((info) => {
 });
 
 browser.runtime.onMessage.addListener(async (message) => {
-    if (message.type === "open-settings-msg") {
+    if (message.type === "text-selection-changed-event") {
+        if (message.selectionText) {
+            browser.storage.local.set({ selectionText: message.selectionText });
+        } else {
+            browser.storage.local.remove("selectionText");
+        }
+    }
+    else if (message.type === "settings-btn-clicked-event") {
         browser.windows.create({
             url: browser.runtime.getURL("src/views/settings.html"),
             type: "popup",
@@ -25,7 +32,7 @@ browser.runtime.onMessage.addListener(async (message) => {
             height: 600
         });
     }
-    else if (message.type === "prompt-msg") {
+    else if (message.type === "prompt--btn-clicked-event") {
         const promptText = message.promptText || "No input";
 
         browser.windows.create({
@@ -35,7 +42,7 @@ browser.runtime.onMessage.addListener(async (message) => {
             height: 600
         });
     }
-    else if (message.type === "translate-msg") {
+    else if (message.type === "translate-btn-clicked-event") {
         const promptText = message.promptText || "No input";
 
         browser.windows.create({

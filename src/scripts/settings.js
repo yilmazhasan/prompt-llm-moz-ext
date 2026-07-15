@@ -33,6 +33,12 @@ browser.storage.local.get(Object.keys(settings)).then((result) => {
 
 document.getElementById("useDefaultLlmProvider").addEventListener("change", updateProviderFieldsVisibility);
 
+function closeExt() {
+  browser.storage.local.remove("selectionText");
+}
+
+window.addEventListener("unload", closeExt);
+
 // Save settings to local storage
 function saveSettings() {
     console.log("Saving settings:", settings);
