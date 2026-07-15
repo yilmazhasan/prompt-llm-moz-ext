@@ -1,3 +1,11 @@
+function closeExt() {
+  // TODO on exit from popup
+  browser.storage.local.remove("selectionText");
+}
+
+window.addEventListener("unload", closeExt);
+
+
 // User prompt
 const params = new URLSearchParams(window.location.search);
 const promptText = params.get("promptText") || "";

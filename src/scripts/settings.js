@@ -34,7 +34,7 @@ browser.storage.local.get(Object.keys(settings)).then((result) => {
 document.getElementById("useDefaultLlmProvider").addEventListener("change", updateProviderFieldsVisibility);
 
 function closeExt() {
-  browser.storage.local.remove("selectionText");
+  // TODO on exit from settings
 }
 
 window.addEventListener("unload", closeExt);

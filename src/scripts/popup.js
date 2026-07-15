@@ -1,5 +1,5 @@
 function closeExt() {
-  browser.storage.local.remove("selectionText");
+  // TODO on exit from popup
 }
 
 window.addEventListener("unload", closeExt);
