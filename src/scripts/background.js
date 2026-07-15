@@ -26,7 +26,7 @@ browser.runtime.onMessage.addListener(async (message) => {
         });
     }
     else if (message.type === "prompt-msg") {
-        const inputText = document.getElementById("inputText")?.value || "No input";
+        const inputText = message.inputText || "No input";
 
         browser.windows.create({
             url: browser.runtime.getURL("src/views/prompt.html?inputText=" + encodeURIComponent(inputText)),
@@ -34,12 +34,9 @@ browser.runtime.onMessage.addListener(async (message) => {
             width: 500,
             height: 600
         });
-
-        console.log("Prompting with text:", inputText);
-        // Here you can add the logic to handle the prompt with the inputText
     }
     else if (message.type === "translate-msg") {
-        const inputText = document.getElementById("inputText")?.value || "No input";
+        const inputText = message.inputText || "No input";
 
         browser.windows.create({
             url: browser.runtime.getURL("src/views/translate.html?inputText=" + encodeURIComponent(inputText)),
@@ -47,9 +44,6 @@ browser.runtime.onMessage.addListener(async (message) => {
             width: 500,
             height: 600
         });
-
-        console.log("Translating with text:", inputText);
-        // // Here you can add the logic to handle the translation with the inputText
     }
 });
 

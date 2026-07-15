@@ -36,6 +36,18 @@ document.getElementById("close-settings").addEventListener("click", () => {
   window.close();
 });
 
+document.getElementById("download-settings").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(settings, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "prompt-llm-settings.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
 document.getElementById("save-settings").addEventListener("click", (e) => {
 
     for(const key in settings) {

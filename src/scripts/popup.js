@@ -12,11 +12,13 @@ document.getElementById("open-settings-btn").addEventListener("click", () => {
 document.getElementById("prompt-btn").addEventListener("click", () => {
   browser.runtime.sendMessage({
     type: "prompt-msg",
+    inputText: document.getElementById("inputText").value,
   });
 });
 
 document.getElementById("translate-btn").addEventListener("click", () => {
   browser.runtime.sendMessage({
     type: "translate-msg",
+    inputText: document.getElementById("inputText").value,
   });
 });
