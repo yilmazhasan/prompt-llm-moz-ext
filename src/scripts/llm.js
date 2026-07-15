@@ -19,11 +19,15 @@ function appendSystemPrompt(systemPrompt) {
     return `
         ${systemPrompt}
         ---
-        **Output format**: Always HTML
+        **Output format**: Always HTML better with styled
     `
 }
 
-async function callLlm({ provider, apikey, systemPrompt, userMessage }) {
+function getUserMessagesList(userMessages) {
+    return userMessages.map(userMessage => ({ role: "user", content: userMessage }))
+}
+
+async function callLlm({ provider, apikey, systemPrompt, userMessages }) {
     const config = LLM_PROVIDERS[provider];
 
     if (!config) {
@@ -35,13 +39,17 @@ async function callLlm({ provider, apikey, systemPrompt, userMessage }) {
     }
 
     if (provider === "claude") {
-        return callClaude(config, apikey, systemPrompt, userMessage);
+        return callClaude(config, apikey, systemPrompt, userMessages);
     }
 
-    return callOpenAiCompatible(config, provider, apikey, appendSystemPrompt(systemPrompt), userMessage);
+    const modifiedSystemPrompt = appendSystemPrompt(systemPrompt);
+
+    const conversation = getUserMessagesList(userMessages);
+
+    return callOpenAiCompatible(config, provider, apikey, modifiedSystemPrompt, conversation);
 }
 
-async function callClaude(config, apikey, systemPrompt, userMessage) {
+async function callClaude(config, apikey, systemPrompt, conversation) {
     const response = await fetch(config.endpoint, {
         method: "POST",
         headers: {
@@ -54,7 +62,7 @@ async function callClaude(config, apikey, systemPrompt, userMessage) {
             model: config.model,
             max_tokens: 1024,
             system: systemPrompt || undefined,
-            messages: [{ role: "user", content: userMessage }]
+            messages: conversation
         })
     });
 
@@ -65,12 +73,13 @@ async function callClaude(config, apikey, systemPrompt, userMessage) {
     return data.content?.[0]?.text ?? "";
 }
 
-async function callOpenAiCompatible(config, provider, apikey, systemPrompt, userMessage) {
-    const messages = [];
+async function callOpenAiCompatible(config, provider, apikey, systemPrompt, messages) {
+    const conversation = [];
     if (systemPrompt) {
-        messages.push({ role: "system", content: systemPrompt });
+        conversation.push({ role: "system", content: systemPrompt });
     }
-    messages.push({ role: "user", content: userMessage });
+
+    conversation.push(...messages);
 
     const response = await fetch(config.endpoint, {
         method: "POST",
@@ -78,12 +87,14 @@ async function callOpenAiCompatible(config, provider, apikey, systemPrompt, user
             "content-type": "application/json",
             "Authorization": `Bearer ${apikey}`
         },
-        body: JSON.stringify({ model: config.model, messages })
+        body: JSON.stringify({ model: config.model, messages: conversation })
     });
 
     const data = await response.json();
+
     if (!response.ok) {
         throw new Error(data?.error?.message || `${provider} request failed (${response.status})`);
     }
+
     return data.choices?.[0]?.message?.content ?? "";
 }

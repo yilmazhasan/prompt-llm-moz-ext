@@ -34,8 +34,8 @@ async function promptUserInput(promptText, selectionText, settings) {
         return '<p class="error">No LLM provider configured. Open Settings, uncheck "Use Default LLM Provider", pick a provider, and add an API key.</p>';
     }
 
-    const userMessage = [selectionText, promptText].filter(Boolean).join("\n\n");
-    if (!userMessage) {
+    const userMessages = [selectionText, promptText];
+    if (!promptText) {
         return '<p class="error">Nothing to prompt with — type something or select text on the page first.</p>';
     }
 
@@ -44,7 +44,7 @@ async function promptUserInput(promptText, selectionText, settings) {
             provider: settings.llmProvider,
             apikey: settings.apikey,
             systemPrompt: settings.systemPrompt,
-            userMessage
+            userMessages
         });
 
         return `<p>${escapeHtml(responseText).replace(/\n/g, "<br>")}</p>`;
