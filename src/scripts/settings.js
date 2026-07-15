@@ -7,6 +7,11 @@ const settings = {
   targetLanguage: ""
 };
 
+function updateProviderFieldsVisibility() {
+  const useDefault = document.getElementById("useDefaultLlmProvider").checked;
+  document.getElementById("provider-fields").classList.toggle("hidden", useDefault);
+}
+
 // Load settings from local storage
 browser.storage.local.get(Object.keys(settings)).then((result) => {
     console.log("Loaded settings:", result);
@@ -23,7 +28,10 @@ browser.storage.local.get(Object.keys(settings)).then((result) => {
     }
   }
 
+  updateProviderFieldsVisibility();
 });
+
+document.getElementById("useDefaultLlmProvider").addEventListener("change", updateProviderFieldsVisibility);
 
 // Save settings to local storage
 function saveSettings() {

@@ -1,6 +1,6 @@
 // User prompt
 const params = new URLSearchParams(window.location.search);
-const inputText = params.get("inputText") || "";
+const promptText = params.get("promptText") || "";
 
 const output = document.getElementById("prompt-output");
 
@@ -10,7 +10,7 @@ browser.storage.local.get(["selectedText", ...SETTINGS_KEYS]).then((result) => {
     const selectedText = result.selectedText || "";
     output.textContent = "Prompting...";
 
-    promptUserInput(inputText, selectedText, result).then((htmlStr) => {
+    promptUserInput(promptText, selectedText, result).then((htmlStr) => {
         output.innerHTML = htmlStr ?? "";
     });
 });
@@ -21,12 +21,12 @@ function escapeHtml(str) {
     return div.innerHTML;
 }
 
-async function promptUserInput(inputText, selectedText, settings) {
+async function promptUserInput(promptText, selectedText, settings) {
     if (settings.useDefaultLlmProvider || !settings.apikey) {
         return '<p class="error">No LLM provider configured. Open Settings, uncheck "Use Default LLM Provider", pick a provider, and add an API key.</p>';
     }
 
-    const userMessage = [selectedText, inputText].filter(Boolean).join("\n\n");
+    const userMessage = [selectedText, promptText].filter(Boolean).join("\n\n");
     if (!userMessage) {
         return '<p class="error">Nothing to prompt with — type something or select text on the page first.</p>';
     }

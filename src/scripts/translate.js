@@ -1,5 +1,5 @@
 const params = new URLSearchParams(window.location.search);
-const inputText = params.get("inputText") || "";
+const promptText = params.get("promptText") || "";
 
 const output = document.getElementById("translate-output");
 
@@ -19,17 +19,17 @@ const SETTINGS_KEYS = ["useDefaultLlmProvider", "llmProvider", "apikey", "target
 browser.storage.local.get(SETTINGS_KEYS).then((settings) => {
     output.textContent = "Translating…";
 
-    translateUserInput(inputText, settings).then((text) => {
+    translateUserInput(promptText, settings).then((text) => {
         output.textContent = text ?? "";
     });
 });
 
-async function translateUserInput(inputText, settings) {
+async function translateUserInput(promptText, settings) {
     if (settings.useDefaultLlmProvider || !settings.apikey) {
         return 'No LLM provider configured. Open Settings, uncheck "Use Default LLM Provider", pick a provider, and add an API key.';
     }
 
-    if (!inputText) {
+    if (!promptText) {
         return "Nothing to translate — type something first.";
     }
 
@@ -41,7 +41,7 @@ async function translateUserInput(inputText, settings) {
             provider: settings.llmProvider,
             apikey: settings.apikey,
             systemPrompt,
-            userMessage: inputText
+            userMessage: promptText
         });
     } catch (err) {
         return `Error: ${err.message}`;

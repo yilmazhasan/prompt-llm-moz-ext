@@ -3,65 +3,63 @@
 
 <head>
     <meta charset="UTF-8">
+    <title>Prompt LLM — Settings</title>
+    <link rel="stylesheet" href="../styles/theme.css">
 </head>
 
 <body>
 
-    <h1>Settings</h1>
+    <header class="app-header">
+        <img src="../../assets/icon.png" alt="" class="app-icon" />
+        <span class="app-name">Prompt LLM Settings</span>
+        <button id="theme-toggle" class="icon-btn" title="Toggle theme">🌓</button>
+    </header>
 
-    <h2>Target Language</h2>
+    <div class="card">
+        <label for="systemPrompt">System prompt</label>
+        <textarea id="systemPrompt" rows="4" placeholder="Enter system prompt..."></textarea>
 
+        <label for="targetLanguage">Target language</label>
+        <select id="targetLanguage">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ku">Kurdish</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="ru">Russian</option>
+        </select>
+    </div>
 
-    <label>
-        System Prompt
-        <input id="systemPrompt" type="text" placeholder="Enter system prompt..." />
-    </label>
+    <div class="card">
+        <div class="checkbox-row">
+            <input type="checkbox" id="useDefaultLlmProvider" />
+            <label for="useDefaultLlmProvider">Use default LLM provider</label>
+        </div>
 
-    <label>
-        Target Language
-    </label>
+        <div id="provider-fields">
+            <label for="llmProvider">LLM provider</label>
+            <select id="llmProvider">
+                <option value="mistralai">MistralAI</option>
+                <option value="openai">OpenAI</option>
+                <option value="claude">Claude</option>
+            </select>
 
-    <select id="targetLanguage">
-        <option value="en">English</option>
-        <option value="es">Spanish</option>
-        <option value="fr">French</option>
-        <option value="de">German</option>
-        <option value="ku">Kurdish</option>
-        <option value="ja">Japanese</option>
-        <option value="zh">Chinese</option>
-        <option value="ru">Russian</option>
-    </select>
+            <label for="apikey">API key</label>
+            <input id="apikey" type="password" placeholder="Enter API key..." />
+        </div>
+    </div>
 
-    <br><br>
+    <div class="btn-row">
+        <button id="save-settings" class="btn">Save settings</button>
+        <button id="download-settings" class="btn secondary">Download as JSON</button>
+        <button id="close-settings" class="btn secondary">Close</button>
+    </div>
 
-    <input type="checkbox" id="useDefaultLlmProvider" />
-    <label for="useDefaultLlmProvider">Use Default LLM Provider</label>
+    <p class="hint">The downloaded file includes your API key in plaintext — store it securely.</p>
 
-    <label>
-        LLM Provider
-    </label>
-
-    <select id="llmProvider">
-        <option value="mistralai">MistralAI</option>
-        <option value="openai">OpenAI</option>
-        <option value="claude">Claude</option>
-    </select>
-
-    <br><br>
-
-    <label>
-        API Key
-        <input id="apikey" type="password" placeholder="Enter API key..." />
-    </label>
-
-    <br><br>
-
-    <button id="save-settings">Save settings</button>
-    <button id="download-settings">Download settings as JSON</button>
-    <button id="close-settings">Close settings</button>
-
-    <p><small>The downloaded file includes your API key in plaintext — store it securely.</small></p>
-
+    <script src="../scripts/theme.js"></script>
     <script src="../scripts/settings.js"></script>
 
 </body>
