@@ -20,7 +20,7 @@ browser.storage.local.get(SETTINGS_KEYS).then((settings) => {
     output.textContent = "Translating…";
 
     translateUserInput(promptText, settings).then((text) => {
-        output.textContent = text ?? "";
+        output.innerHTML = text ?? "";
     });
 });
 
@@ -41,7 +41,7 @@ async function translateUserInput(promptText, settings) {
             provider: settings.llmProvider,
             apikey: settings.apikey,
             systemPrompt,
-            userMessage: promptText
+            userMessages: [promptText]
         });
     } catch (err) {
         return `Error: ${err.message}`;

@@ -19,7 +19,7 @@ function appendSystemPrompt(systemPrompt) {
     return `
         ${systemPrompt}
         ---
-        **Output format**: Always HTML better with styled
+        **Output format**: Always have an HTML tag surroinding
     `
 }
 
