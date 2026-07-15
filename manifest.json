@@ -37,5 +37,17 @@
       "48": "assets/icon.png",
       "96": "assets/icon.png"
     }
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "prompt-llm-moz-ext@yilmazhasan",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": []
+      }
+    }
   }
 }
